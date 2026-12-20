@@ -1,5 +1,9 @@
 # Restricted Crafting
 
+<!-- site-link -->
+This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Restricted-Crafting/) with a Russian translation.
+<!-- /site-link -->
+
 Restricts crafting with LuckPerms permissions, for players and for the Crafter block. Server-side only.
 
 The mod requires [LuckPerms](https://luckperms.net/). On Fabric, the mod also requires [Fabric API](https://modrinth.com/mod/fabric-api).
