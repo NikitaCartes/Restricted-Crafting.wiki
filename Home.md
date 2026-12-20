@@ -1,71 +1,71 @@
+---
+source: 40c5230c12a46dcaba135be21839be645ab60ad7
+---
+
 # Restricted Crafting
 
-<!-- site-link -->
-This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Restricted-Crafting/) with a Russian translation.
-<!-- /site-link -->
+Ограничивает крафт через права LuckPerms для игроков и для блока Crafter. Только для сервера.
 
-Restricts crafting with LuckPerms permissions, for players and for the Crafter block. Server-side only.
-
-The mod requires [LuckPerms](https://luckperms.net/). On Fabric, the mod also requires [Fabric API](https://modrinth.com/mod/fabric-api).
+Моду требуется [LuckPerms](https://luckperms.net/). На Fabric моду также требуется [Fabric API](https://modrinth.com/mod/fabric-api).
 
 ![Restricted Crafting](https://raw.githubusercontent.com/NikitaCartes/Restricted-Crafting/stonecutter/screenshot.png)
 
-## Player permissions
+## Права игроков
 
-To stop a player from crafting, set one of these permissions to `false`:
+Чтобы запретить игроку крафтить, установите одно из этих прав в `false`:
 
-| Permission                           | Effect when `false`                                                     |
-|--------------------------------------|-------------------------------------------------------------------------|
-| `restricted-crafting.<recipe_id>`    | Blocks one crafting recipe. Other recipes for the same item still work. |
-| `restricted-crafting.item.<item_id>` | Blocks every crafting recipe that makes the item.                       |
+| Право                                | Действие при `false`                                                                 |
+|--------------------------------------|--------------------------------------------------------------------------------------|
+| `restricted-crafting.<recipe_id>`    | Блокирует один рецепт крафта. Другие рецепты того же предмета продолжают работать.   |
+| `restricted-crafting.item.<item_id>` | Блокирует все рецепты крафта, которые создают предмет.                               |
 
-For example, `restricted-crafting.minecraft:iron_ingot_from_nuggets` blocks one recipe. `restricted-crafting.item.minecraft:iron_ingot` blocks all crafting recipes for iron ingots.
+Например, `restricted-crafting.minecraft:iron_ingot_from_nuggets` блокирует один рецепт. `restricted-crafting.item.minecraft:iron_ingot` блокирует все рецепты крафта железных слитков.
 
-The rules for these permissions are:
+Правила для этих прав:
 
-- Only the value `false` blocks a recipe. The value `true` and an unset permission allow the recipe
-- A blocked recipe gives no result in the crafting grid, and the recipe book does not show it
-- The mod checks crafting recipes only. Smelting, stonecutting and smithing do not change
-- When LuckPerms has no data for a player (for example a fake player), the permissions of the `default` group apply.
+- Рецепт блокирует только значение `false`. Значение `true` и отсутствующее право разрешают рецепт
+- Заблокированный рецепт не даёт результата в сетке крафта, и книга рецептов его не показывает
+- Мод проверяет только рецепты крафта. Плавка, резка камня и ковка не меняются
+- Если у LuckPerms нет данных об игроке (например, для fake player), действуют права группы `default`.
 
-Special recipes (firework rocket, map cloning, book cloning, armor dyeing, banner duplication) make their result at craft time. These recipes have no `restricted-crafting.item` permission. Block them by recipe ID.
+Особые рецепты (фейерверк, копирование карты, копирование книги, покраска брони, дублирование баннера) создают результат в момент крафта. У этих рецептов нет права `restricted-crafting.item`. Блокируйте их по id рецепта.
 
-## Crafter permissions
+## Права Crafter
 
-The Crafter reads its permissions from the LuckPerms group `default`:
+Crafter читает права из группы LuckPerms `default`:
 
-| Permission                                   | Effect when `false` in the `default` group              |
-|----------------------------------------------|---------------------------------------------------------|
-| `restricted-crafting.crafter.<recipe_id>`    | The Crafter does not craft this recipe.                 |
-| `restricted-crafting.crafter.item.<item_id>` | The Crafter does not craft any recipe for the item.     |
+| Право                                        | Действие при `false` в группе `default`           |
+|----------------------------------------------|---------------------------------------------------|
+| `restricted-crafting.crafter.<recipe_id>`    | Crafter не создаёт этот рецепт.                   |
+| `restricted-crafting.crafter.item.<item_id>` | Crafter не создаёт ни один рецепт этого предмета. |
 
-## Command
+## Команда
 
-`/restrictedcrafting dump` writes the file `<game directory>/restricted-crafting/permissions.txt`. The command needs operator level 4. The file contains two tables:
+`/restrictedcrafting dump` записывает файл `<папка игры>/restricted-crafting/permissions.txt`. Команде нужен уровень оператора 4. Файл содержит две таблицы:
 
-- Each permission node of the mod, with its value in the `default` group: `true`, `false` or `undefined`
-- Each item, with the crafting recipes that make the item.
+- Каждый узел прав мода со значением в группе `default`: `true`, `false` или `undefined`
+- Каждый предмет с рецептами крафта, которые его создают.
 
-Recipe IDs are also in [misode/mcmeta](https://github.com/misode/mcmeta/tree/data-json/data/minecraft/recipe).
+Id рецептов также есть в [misode/mcmeta](https://github.com/misode/mcmeta/tree/data-json/data/minecraft/recipe).
 
-At server start and after `/reload`, the mod sends all its permission nodes to LuckPerms, so that LuckPerms can suggest them. Recipes from datapacks get their nodes after `/reload`. After `/reload`, blocked recipes also go out of the recipe books of online players.
+При запуске сервера и после `/reload` мод отправляет все свои узлы прав в LuckPerms, чтобы LuckPerms предлагал их в подсказках. Рецепты из датапаков получают свои узлы после `/reload`. После `/reload` заблокированные рецепты также исчезают из книг рецептов игроков онлайн.
 
-## Settings
+## Настройки
 
-None. All settings are in LuckPerms.
+Нет. Все настройки находятся в LuckPerms.
 
-## Supported versions
+## Поддерживаемые версии
 
 - Fabric: 1.21, 1.21.1, 1.21.2 - 1.21.10, 1.21.11, 26.1 - 26.3, 26.4
 - NeoForge: 1.21, 1.21.1, 1.21.2 - 1.21.10, 1.21.11, 26.1 - 26.3, 26.4
 
-## Links
+## Ссылки
 
 - [GitHub](https://github.com/NikitaCartes/restricted-crafting)
 - [Modrinth](https://modrinth.com/mod/restricted-crafting)
 - [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/restricted-crafting)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
-## Changelog
+## Список изменений
 
-The changelog is on a separate page: [Changelog](Changelog).
+Список изменений находится на отдельной странице: [Список изменений](Changelog).

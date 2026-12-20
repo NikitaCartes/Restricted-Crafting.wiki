@@ -1,50 +1,54 @@
-# Restricted Crafting changelog
+---
+source: 7eabecde12a0a355fdbefac6af61b45beb938660
+---
+
+# Список изменений
 
 [Restricted Crafting](Home)
 
 ## [1.0.2] - 2026-12-11
 
-### Added
+### Добавлено
 
-- Minecraft 26.4 support.
+- Поддержка Minecraft 26.4.
 
-### Fixed
+### Исправлено
 
-- An error in the permission check when LuckPerms had no data for a player. The `default` group now applies to such a player.
+- Ошибка проверки прав, когда у LuckPerms не было данных об игроке. Теперь для такого игрока действует группа `default`.
 
 ## [1.0.1] - 2026-11-16
 
-### Changed
+### Изменено
 
-- The values in the `/restrictedcrafting dump` file changed from `allow`, `deny` and `unset` to `true`, `false` and `undefined`.
+- Значения в файле команды `/restrictedcrafting dump` изменены с `allow`, `deny` и `unset` на `true`, `false` и `undefined`.
 
 ## [1.0.0] - 2026-10-14
 
-### Added
+### Добавлено
 
-- NeoForge support.
-- Minecraft 1.21, 1.21.11 and 26.1 - 26.3 support.
-- The permissions `restricted-crafting.item.<item_id>` and `restricted-crafting.crafter.item.<item_id>`.
-- The command `/restrictedcrafting dump`.
+- Поддержка NeoForge.
+- Поддержка Minecraft 1.21, 1.21.11 и 26.1 - 26.3.
+- Права `restricted-crafting.item.<item_id>` и `restricted-crafting.crafter.item.<item_id>`.
+- Команда `/restrictedcrafting dump`.
 
-### Changed
+### Изменено
 
-- The permission nodes cover crafting recipes only.
-- `/reload` sends the permission nodes of datapack recipes to LuckPerms.
-- `/reload` removes blocked recipes from the recipe books of online players.
+- Узлы прав охватывают только рецепты крафта.
+- `/reload` отправляет узлы прав рецептов из датапаков в LuckPerms.
+- `/reload` удаляет заблокированные рецепты из книг рецептов игроков онлайн.
 
-### Removed
+### Удалено
 
-- The `fabric-permissions-api` dependency. The mod reads LuckPerms directly.
+- Зависимость от `fabric-permissions-api`. Мод читает LuckPerms напрямую.
 
 ## [0.7.0] - 2025-07-09
 
-### Changed
+### Изменено
 
-- At server start, the mod sends the permission nodes of all recipes to LuckPerms, so that LuckPerms can suggest them.
+- При запуске сервера мод отправляет узлы прав всех рецептов в LuckPerms, чтобы LuckPerms предлагал их в подсказках.
 
 ## [0.6.0] - 2025-06-01
 
-### Added
+### Добавлено
 
-- First release for Fabric 1.21.1 - 1.21.10, with the permissions `restricted-crafting.<recipe_id>` and `restricted-crafting.crafter.<recipe_id>`.
+- Первый выпуск для Fabric 1.21.1 - 1.21.10 с правами `restricted-crafting.<recipe_id>` и `restricted-crafting.crafter.<recipe_id>`.
