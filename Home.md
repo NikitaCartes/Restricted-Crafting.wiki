@@ -63,7 +63,7 @@ None. All settings are in LuckPerms.
 
 - [GitHub](https://github.com/NikitaCartes/restricted-crafting)
 - [Modrinth](https://modrinth.com/mod/restricted-crafting)
-- [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/restricted-crafting)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/restricted-crafting)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
 ## Changelog
