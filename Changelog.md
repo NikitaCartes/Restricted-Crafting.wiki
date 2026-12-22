@@ -20,7 +20,7 @@ source: 7eabecde12a0a355fdbefac6af61b45beb938660
 
 ### Изменено
 
-- Значения в файле команды `/restrictedcrafting dump` изменены с `allow`, `deny` и `unset` на `true`, `false` и `undefined`.
+- Значения в файле, который создаёт команда `/restrictedcrafting dump`, изменены с `allow`, `deny` и `unset` на `true`, `false` и `undefined`.
 
 ## [1.0.0] - 2026-10-14
 
