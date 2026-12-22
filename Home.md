@@ -48,7 +48,7 @@ The Crafter reads its permissions from the LuckPerms group `default`:
 
 Recipe IDs are also in [misode/mcmeta](https://github.com/misode/mcmeta/tree/data-json/data/minecraft/recipe).
 
-At server start and after `/reload`, the mod sends all its permission nodes to LuckPerms, so that LuckPerms can suggest them. Recipes from datapacks get their nodes after `/reload`. After `/reload`, blocked recipes also go out of the recipe books of online players.
+At server start and after `/reload`, the mod sends all its permission nodes to LuckPerms, so that LuckPerms can suggest them. Recipes from datapacks get their nodes after `/reload`. After `/reload`, the mod also removes blocked recipes from the recipe books of online players.
 
 ## Settings
 
