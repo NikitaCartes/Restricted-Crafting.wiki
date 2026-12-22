@@ -1,5 +1,5 @@
 ---
-source: 7a12f092b0de8fdbb4e723fd1c049865e002fb9c
+source: 291cf00127298510e678b35e76ac79e9bad3bd84
 ---
 
 # Restricted Crafting
@@ -63,7 +63,7 @@ Id рецептов можно найти и в [misode/mcmeta](https://github.c
 
 - [GitHub](https://github.com/NikitaCartes/restricted-crafting)
 - [Modrinth](https://modrinth.com/mod/restricted-crafting)
-- [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/restricted-crafting)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/restricted-crafting)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
 ## Список изменений
